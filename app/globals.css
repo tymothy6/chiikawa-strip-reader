@@ -1,0 +1,347 @@
+/* Same look as the local Chiikawa reader page. Theme: follows the device unless html[data-theme] is set. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17161b);--ink:light-dark(#241f26,#f3eef5);--soft:light-dark(#fff0f5,#2a2230);--line:light-dark(#f0d6e1,#3d3244);--acc:light-dark(#e0336f,#ff7aa8);--mute:light-dark(#6d6270,#b4a8b8)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"M PLUS Rounded 1c","Noto Sans JP",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,48px);font-weight:800}
+h2{font-size:22px;font-weight:800}
+a{color:var(--acc)}
+header{background:var(--soft);border-bottom:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header .wrap{padding-block:28px 24px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between}
+header p{margin:8px 0 0;color:var(--mute);max-width:62ch}
+.controls{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.small{font-size:14px;color:var(--mute)}
+.seg{display:inline-flex;border:1.5px solid var(--acc);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;font-weight:500;min-height:40px;padding:0 14px;border:0;background:transparent;color:var(--acc);cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--acc)}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+input[type=search]{width:100%;max-width:280px;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;min-height:44px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;padding-block:28px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:16px}}
+.listhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card{border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:18px;background:var(--bg)}
+.card h3{font-size:18px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:12px}
+.card h3 a{font-family:"Noto Sans JP",system-ui,sans-serif;font-size:15px;font-weight:500}
+.strip{display:grid;grid-template-columns:minmax(0,550px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.strip{grid-template-columns:minmax(0,1fr)}}
+.embed{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:120px}
+.embed .twitter-tweet{margin:0 auto!important}
+.pnl+.pnl{margin-top:14px}
+.pnl b{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-bottom:4px}
+.line{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr);gap:2px 12px;padding:6px 0;border-top:1px dashed var(--line)}
+.line .who{font-weight:500;color:var(--acc);font-size:14px;padding-top:2px}
+.line .en{font-size:17px}
+.line .ja{grid-column:2;font-size:15px;color:var(--ink)}
+@media(max-width:480px){.line{grid-template-columns:minmax(0,1fr)}.line .ja{grid-column:1}}
+.line .ja rt{font-size:.62em;color:var(--mute)}
+/* Romaji: kana runs and words with readings show their sound in a small tip above,
+   on hover where there's a pointer, or on tap (the .on class) on touch screens */
+.ro{position:relative;border-radius:4px}
+.ro::after{content:attr(data-romaji);display:none;position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);z-index:5;white-space:nowrap;pointer-events:none;
+font:500 13px/1.3 "Noto Sans JP",system-ui,sans-serif;letter-spacing:.02em;color:var(--bg);background:var(--ink);padding:3px 8px;border-radius:6px;box-shadow:0 3px 10px rgb(0 0 0/.2)}
+.ro.on{background:var(--soft);box-shadow:0 0 0 2px var(--soft)}
+.ro.on::after{display:block}
+@media(hover:hover){.ro:hover{background:var(--soft);box-shadow:0 0 0 2px var(--soft)}.ro:hover::after{display:block}}
+@media(hover:none){.ro{cursor:pointer;-webkit-tap-highlight-color:transparent}}
+/* Romaji turned off: no tip, no highlight, no pointer */
+.noromaji .ro::after{display:none!important}
+.noromaji .ro{background:none!important;box-shadow:none!important;cursor:auto}
+.toggles{display:flex;flex-wrap:wrap;gap:4px 18px}
+.line .ja{line-height:2.1}
+.nofuri .line .ja rt,.nofuri .line .ja rp{display:none}
+.nofuri .line .ja{line-height:1.55}
+.note{margin-top:12px;font-size:14px;color:var(--mute)}
+.empty{color:var(--mute);padding:28px 0}
+footer{border-top:1px solid var(--line);margin-top:20px}
+footer .wrap{padding-block:18px;font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.seg button{transition:background .15s}}
+.signin{padding-block:12vh}
+.signin .card{max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.signin h1{font-size:32px}
+.btn{width:100%;font:inherit;font-weight:500;min-height:46px;border-radius:12px;border:1.5px solid var(--acc);background:var(--bg);color:var(--acc);cursor:pointer}
+.btn:hover{background:var(--acc);color:#fff}
+.err{margin:0;color:var(--acc);font-size:14px}
+button.link{font:inherit;font-size:14px;background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;cursor:pointer;min-height:24px}
+.side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:16px}
+.datenav{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--soft);font-size:15px}
+.datenav summary{cursor:pointer;min-height:32px;display:list-item;padding-block:4px}
+.datenav h2{font-size:17px;margin-bottom:6px}
+.datenav ul{list-style:none;margin:4px 0 0;padding:0}
+.datenav ul ul{padding-left:18px;margin-bottom:6px}
+.datenav li a{display:inline-block;padding-block:4px;text-decoration:none}
+.datenav li a:hover{text-decoration:underline}
+h2.month{font-size:19px;margin:22px 0 12px;color:var(--mute)}
+.card,h2.month{scroll-margin-top:16px}
+.fetchbox{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--soft);display:flex;flex-direction:column;gap:8px}
+.fetchbox h2{font-size:17px}
+.fetchbox p{margin:0}
+.fetchbox form{display:flex;flex-direction:column;gap:6px}
+.fetchbox select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;min-height:44px}
+.status{font-size:14px;border-left:3px solid var(--acc);padding-left:8px}
+.btn:disabled{opacity:.7;cursor:progress}
+.toprow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.menuwrap{position:relative}
+.iconbtn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:999px;border:1.5px solid var(--acc);background:var(--bg);color:var(--acc);cursor:pointer}
+.iconbtn:hover,.iconbtn[aria-expanded=true]{background:var(--acc);color:#fff}
+.menu{position:absolute;left:0;top:calc(100% + 6px);z-index:20;min-width:190px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 10px 28px rgb(0 0 0/.18);display:flex;flex-direction:column}
+.menu button{display:flex;align-items:center;gap:10px;font:inherit;font-size:15px;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;text-align:left}
+.menu button:hover,.menu button:focus-visible{background:var(--soft);outline-offset:-2px}
+.menu button[aria-checked=true]{color:var(--acc);font-weight:500}
+.menu .tick{margin-left:auto}
+.fix{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.fix summary{cursor:pointer;color:var(--acc);font-size:14px;min-height:32px;display:list-item;padding-block:4px}
+.fix form{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.fix fieldset{border:1px solid var(--line);border-radius:12px;padding:8px 12px 12px;margin:0;display:flex;flex-direction:column;gap:12px}
+.fix legend{font-size:13px;color:var(--mute);padding:0 4px}
+.fixline{display:flex;flex-direction:column;gap:6px}
+.fixline+.fixline{border-top:1px dashed var(--line);padding-top:12px}
+.fix label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute)}
+.fix label.remove{flex-direction:row;align-items:center;gap:6px}
+.fix input:not([type=checkbox]),.fix textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px;resize:vertical}
+.fix input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+.shots{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.shots a{display:block;border-radius:10px}
+.shots img{display:block;width:100%;height:auto;border-radius:10px;background:var(--bg)}
+/* On phones the art reaches almost to the card's edges, so it shows larger */
+@media(max-width:600px){.shots{margin-inline:-14px;padding:6px}}
+/* Each picture sits in a wrapper the panel boxes are placed in */
+.shot{position:relative;display:block;flex:none;max-width:100%}
+.sv-horizontal .svart .shot{height:var(--svh)}
+/* Debug view (?panels=show): saved panel boxes drawn on the art, numbered */
+.pbox{position:absolute;border:2px solid var(--acc);background:rgb(255 122 168/.12);border-radius:4px;pointer-events:none}
+.pbox span{position:absolute;top:3px;left:3px;background:var(--acc);color:#fff;font:600 12px/1 "Noto Sans JP",system-ui,sans-serif;padding:3px 6px;border-radius:4px}
+#top:focus{outline:none}
+.fab{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));z-index:30;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;min-width:52px;padding:0 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;font:inherit;font-weight:500;box-shadow:0 6px 18px rgb(0 0 0/.25);cursor:pointer}
+.fab-right{right:20px;padding:0}
+.fab-left{left:20px}
+.fab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.drawer-open,.drawer-close{display:none}
+@media(max-width:900px){
+.drawer-open{display:inline-flex}
+.drawer-close{display:inline-block;align-self:flex-end;min-height:44px;padding:0 4px}
+.side{position:fixed;top:0;left:0;bottom:0;z-index:40;width:min(86vw,340px);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:12px 16px 24px;overflow:auto;transform:translateX(-105%);visibility:hidden;box-shadow:0 0 32px rgb(0 0 0/.3)}
+.side.open{transform:none;visibility:visible}
+.scrim{position:fixed;inset:0;z-index:35;background:rgb(0 0 0/.45)}
+footer .wrap{padding-bottom:96px}
+}
+@media(max-width:900px) and (prefers-reduced-motion:no-preference){.side{transition:transform .2s ease,visibility 0s linear .2s}.side.open{transition:transform .2s ease}}
+/* Fetch a month: progress and result */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.result{display:flex;flex-direction:column;gap:8px;font-size:14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.result p{margin:0}
+.result.ok{border-color:light-dark(#9ccfa8,#3f7a4c);background:light-dark(#eef9f0,#1c2a20)}
+.result.warn{border-color:light-dark(#e7b96a,#8a6a2c);background:light-dark(#fff7e8,#2c2618)}
+.result-icon{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;margin-right:6px;font-size:12px;font-weight:700;color:#fff;vertical-align:-3px}
+.result.ok .result-icon{background:light-dark(#2f8a46,#5cbf74)}
+.result.warn .result-icon{background:light-dark(#b07415,#e0a53e)}
+.failed{margin:0;padding-left:18px}
+.bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--acc);border-radius:inherit;transition:width .4s ease}
+.bar.indeterminate span{width:35%;animation:slide 1.2s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@media(prefers-reduced-motion:reduce){.bar span{transition:none}.bar.indeterminate span{animation:none;width:100%;opacity:.5}}
+.btn.quiet{border-color:var(--line);color:var(--ink)}
+.btn.quiet:hover{background:var(--soft);color:var(--ink)}
+.fab-badge{font-size:13px;font-weight:600;background:#fff;color:var(--acc);border-radius:999px;padding:2px 8px}
+.fab-badge.warn{color:light-dark(#8a5a0c,#8a5a0c)}
+
+.fetchbox .pickrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px}
+.fetchbox label{display:flex;flex-direction:column;gap:3px}
+.fetchbox select{width:100%}
+.fetchbox select:disabled{opacity:.6}
+/* Year tabs: one pill per year, above the strips and inside Browse by date */
+.yeartabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.yeartabs a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1.5px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;color:var(--acc);background:var(--bg)}
+.yeartabs a:hover{background:var(--soft)}
+.yeartabs a[aria-current=page]{background:var(--acc);color:#fff}
+/* Sidebar year picker: a button that opens a list; nothing changes until a year is chosen */
+.datenav-head{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.datenav-head h2{margin:0}
+.yearmenu{width:100%}
+.yearbtn{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;cursor:pointer;text-align:left}
+.yearbtn:hover,.yearbtn[aria-expanded=true]{border-color:var(--acc)}
+.yearbtn-year{font-family:"M PLUS Rounded 1c","Noto Sans JP",system-ui,sans-serif;font-weight:800;font-size:18px;color:var(--acc)}
+.yearbtn .chev{margin-left:auto;color:var(--acc)}
+@media(prefers-reduced-motion:no-preference){.yearbtn .chev{transition:transform .15s}}
+.yearbtn[aria-expanded=true] .chev{transform:rotate(180deg)}
+.yearbtn[aria-busy=true]{cursor:progress}
+.yearlist{right:0;min-width:0;max-height:min(60vh,360px);overflow:auto}
+.yearlist button .small{margin-left:6px}
+.listtools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+h2.month{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+h2.month a{font-family:"Noto Sans JP",system-ui,sans-serif;font-weight:500}
+/* The scroll page */
+.svhead{background:var(--soft);border-bottom:1px solid var(--line)}
+.svhead .wrap{padding-block:14px;display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.svhead-row{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.svtitle{font-size:clamp(26px,5vw,36px)}
+.svpick{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.svpick label{display:flex;flex-direction:column;gap:3px}
+/* The browser's own arrow sits tight against the edge, so draw one with room around it */
+.svpick select{appearance:none;font:inherit;color:var(--ink);background-color:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 40px 8px 14px;min-height:44px;cursor:pointer;
+background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);
+background-position:calc(100% - 21px) 50%,calc(100% - 16px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.svpick select:hover{border-color:var(--acc)}
+.svpick select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.svpick .btn{width:auto;padding:0 18px;min-height:44px}
+.svmonthstep{display:flex;gap:8px;align-self:end}
+/* Title, pickers and Show sit together on the left; the month steps take the right edge */
+.svhead-pick{justify-content:flex-start;gap:10px 28px}
+.svhead-pick .svpick{flex:1 1 auto}
+.svhead-pick .svmonthstep{margin-left:auto}
+/* Month steps look like the pickers beside them (squared, quiet border), not like the round strip arrows */
+.monthbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+.monthbtn span{font-size:20px;line-height:1;color:var(--acc)}
+a.monthbtn:hover{border-color:var(--acc);color:var(--acc)}
+.monthbtn[aria-disabled=true]{opacity:.45;cursor:default}
+.sv{--svbar:62px}
+.svbar{position:sticky;top:0;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.svbar-row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:8px}
+.svpos{margin:0}
+.svbar .seg button{display:inline-flex;align-items:center;gap:7px}
+.svbar .seg svg{flex:none}
+/* On phones the tabs show only their icons; the words stay for screen readers */
+@media(max-width:600px){
+.svbar .seg button{min-width:48px;justify-content:center;padding:0 12px}
+.svbar .seglabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+.svstep{display:flex;gap:8px;margin-left:auto}
+.svstep .iconbtn{font-size:22px;line-height:1}
+.svstep .iconbtn:disabled{opacity:.4;cursor:default;background:var(--bg);color:var(--acc)}
+.svprogress{height:3px;background:var(--line)}
+.svprogress span{display:block;height:100%;background:var(--acc)}
+.svtimeline ol{list-style:none;margin:0;padding:0}
+.svtimeline button{display:flex;align-items:center;gap:8px;font:inherit;font-size:14px;color:var(--mute);background:none;border:0;cursor:pointer;min-height:32px;padding:0 6px;border-radius:8px;white-space:nowrap}
+.svtimeline button:hover{color:var(--ink);background:var(--soft)}
+.svtimeline .dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--acc);background:var(--bg);flex:none}
+.svtimeline button[aria-current=step]{color:var(--acc);font-weight:600}
+.svtimeline button[aria-current=step] .dot{background:var(--acc)}
+.svmonth{display:block;font-family:"M PLUS Rounded 1c","Noto Sans JP",system-ui,sans-serif;font-weight:800;font-size:14px;color:var(--ink);padding:10px 6px 2px}
+.svart img{display:block;width:100%;height:auto;background:var(--soft)}
+.svmissing{display:block;padding:24px;background:var(--soft);border-radius:10px}
+.svdate{margin:0 0 6px;font-weight:600;display:flex;gap:10px;align-items:baseline}
+.svstrip.current .svdate{color:var(--acc)}
+/* Top to bottom: a timeline rail on the left, each strip with its words beside it, art touching end to end */
+.sv-vertical .svbody{max-width:1240px;margin:0 auto;padding:0 20px 80px;display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;align-items:start}
+.sv-vertical .svtimeline{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;padding:12px 0}
+.sv-vertical .svtimeline ol{border-left:2px solid var(--line);margin-left:10px}
+.sv-vertical .svtimeline li{margin-left:-7px}
+.sv-vertical .svmonth{margin-left:7px}
+.sv-vertical .svstrip{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:24px;align-items:start;scroll-margin-top:64px}
+.sv-vertical .svtext{padding:14px 0;border-top:1px dashed var(--line)}
+.sv-vertical .svstrip:first-child .svtext{border-top:0}
+.sv-vertical .svtext{position:sticky;top:64px}
+/* Side by side: strips in a row you scroll sideways, words under each, timeline along the top */
+.sv-horizontal .svbody{display:flex;flex-direction:column}
+.sv-horizontal .svtimeline{position:sticky;top:var(--svbar);z-index:10;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:6px 20px;scroll-padding-inline:20px}
+/* The row is as wide as its days, so it scrolls instead of squeezing labels on top of each other */
+.sv-horizontal .svtimeline ol{display:flex;gap:4px;align-items:end;width:max-content}
+.sv-horizontal .svtimeline li{flex:none;display:flex;flex-direction:column;align-items:flex-start}
+.sv-horizontal .svtimeline li.newmonth:not(:first-child){border-inline-start:2px solid var(--line);margin-inline-start:6px;padding-inline-start:6px}
+.sv-horizontal .svmonth{padding:0 6px 2px}
+/* Each strip is a spread the height of the screen below the bars: the art, and its translation beside
+   it (on the art's left when reading right to left), the lines scrolling on their own */
+.sv-horizontal{--svh:max(320px,calc(100vh - var(--svbar) - var(--svrail,44px) - 32px))}
+@supports(height:100dvh){.sv-horizontal{--svh:max(320px,calc(100dvh - var(--svbar) - var(--svrail,44px) - 32px))}}
+.sv-horizontal .svstrips{position:relative;display:flex;gap:0;overflow-x:auto;scroll-snap-type:x proximity;padding:16px 20px;align-items:start;scroll-padding-inline-start:20px}
+.sv-horizontal .svstrip{flex:0 0 auto;display:grid;grid-template-columns:auto clamp(280px,26vw,380px);grid-template-rows:var(--svh);gap:20px;height:var(--svh);scroll-snap-align:start;padding-inline-end:20px;border-inline-end:1px dashed var(--line);margin-inline-end:20px}
+.sv-horizontal .svart{display:flex;gap:8px;height:var(--svh)}
+.sv-horizontal .svart img{height:var(--svh);width:auto;max-width:none;aspect-ratio:auto 7/10;object-fit:contain}
+.sv-horizontal .svmissing{width:clamp(220px,24vw,320px);align-self:start}
+.sv-horizontal .svtext{display:flex;flex-direction:column;height:var(--svh);min-height:0}
+.sv-horizontal .svdate{flex:none;flex-wrap:wrap;align-items:center;margin:0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sv-horizontal .svlines{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-inline-end:6px}
+.sv-horizontal .pnl b{position:sticky;top:0;z-index:2;background:var(--bg);margin:0;padding:8px 0 4px}
+.sv-horizontal .svstrip:last-child{border-inline-end:0}
+/* Room after the last strip, so every strip, the last included, can scroll up to the leading edge */
+.sv-horizontal .svstrips::after{content:"";flex:0 0 max(0px,calc(100% - var(--svlast,400px) - 20px))}
+.sv-horizontal .svstrips:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+/* Right to left: the row, its timeline and the progress bar run from the right, like a manga;
+   the art and words inside each strip still read normally */
+.sv-rtl .svstrips,.sv-rtl .svtimeline ol{direction:rtl}
+.sv-rtl .svart,.sv-rtl .svtext,.sv-rtl .svtimeline button,.sv-rtl .svmonth{direction:ltr}
+.sv-rtl .svprogress span{margin-left:auto}
+@media(max-width:900px){
+.sv-vertical .svbody{grid-template-columns:minmax(0,1fr);gap:0;padding:0 0 80px}
+.sv-vertical .svtimeline{position:sticky;top:var(--svbar);z-index:10;background:var(--bg);border-bottom:1px solid var(--line);max-height:none;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:6px 16px;scroll-padding-inline:16px}
+.sv-vertical .svtimeline ol{display:flex;gap:4px;border-left:0;margin:0;width:max-content}
+.sv-vertical .svtimeline li{flex:none;margin:0}
+.sv-vertical .svmonth{display:none}
+.sv-vertical .svstrip{grid-template-columns:minmax(0,1fr);gap:0;scroll-margin-top:calc(var(--svbar) + 52px)}
+.sv-vertical .svtext{position:static;padding:12px 16px 20px;border-top:0}
+/* Side by side on phones: one strip a screen, its art as large as fits above the drawer holding its text.
+   --sheet is how much of the text shows, --art the height left for the art */
+.sv-horizontal{--full:100vh;--pull:68px;--half:calc(var(--full) * .38);--sheet:var(--half);--art:calc(var(--full) - var(--pull) - var(--half))}
+.sv-horizontal.sheet-closed{--sheet:0px;--art:calc(var(--full) - var(--pull))}
+.sv-horizontal.sheet-full{--sheet:calc(var(--full) * .78)}
+.sv-horizontal:not(.sv-menu) :is(.svbar,.svtimeline),body:has(.sv-horizontal:not(.sv-menu)) .svhead{display:none}
+.sv-horizontal :is(.svbar,.svtimeline){position:static}
+.sv-horizontal :is(.svpos,.svstep,.svprogress){display:none}
+.sv-horizontal .svtimeline{padding-inline:16px;scroll-padding-inline:16px}
+.sv-horizontal.sv-menu .svbody{padding-bottom:calc(var(--pull) + var(--sheet))}
+.sv-horizontal .svstrips{padding:0;scroll-padding:0;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sv-horizontal .svstrips::after{display:none}
+.sv-horizontal .svstrip{display:block;flex:0 0 100%;min-width:0;height:var(--art);margin:0;padding:0;border:0;scroll-snap-stop:always}
+/* Several pictures swipe within their own strip; a lone one is centred */
+.sv-horizontal .svart{height:100%;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sv-horizontal .svart>:first-child{margin-inline-start:auto}
+.sv-horizontal .svart>:last-child{margin-inline-end:auto}
+.sv-horizontal .svart .shot{height:auto;scroll-snap-align:center}
+.sv-horizontal .svart img{height:auto;max-height:var(--art);width:auto;max-width:100%}
+.sv-horizontal .svtext{display:none}
+.sv-horizontal .svstrip.current .svtext{display:flex;position:fixed;z-index:20;inset:auto 0 0;height:max(var(--sheet),var(--half));transform:translateY(calc(max(var(--sheet),var(--half)) - var(--sheet)));background:var(--bg);padding:0 16px}
+.sv-horizontal.sheet-closed:not([data-dragging]) .svstrip.current .svtext{visibility:hidden}
+.sv-horizontal .svdate{justify-content:space-between;padding-block:6px}
+.sv-horizontal .svdatename{display:none}
+.sv-horizontal .svlines{padding-bottom:16px}
+/* Back to the start floats just above the drawer and rides up with it */
+.sv-horizontal .fab{bottom:calc(var(--pull) + 12px);right:12px;transform:translateY(calc(var(--sheet) * -1))}
+.svsheetbar{position:fixed;z-index:21;inset:auto 0 0;height:var(--pull);transform:translateY(calc(var(--sheet) * -1));display:flex;align-items:center;gap:6px;padding:10px 10px 0;background:var(--bg);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgb(0 0 0/.18);touch-action:none;user-select:none;-webkit-user-select:none}
+.svsheetbar::before{content:"";position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--mute);opacity:.6}
+.svsheetbar .iconbtn{flex:none;display:inline-grid;place-items:center}
+.svsheetbar .iconbtn:disabled{opacity:.4;cursor:default;background:var(--bg);color:var(--acc)}
+.svsheetbar .iconbtn[aria-pressed=true]{background:var(--acc);color:#fff}
+.svsheetbar .svturn{font-size:22px;line-height:1}
+.svpull{flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:inherit;font-size:15px;font-weight:600;line-height:1.3;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.svpull .small{font-weight:400}
+.svpullhint{font-size:13px;font-weight:500;color:var(--acc)}
+}
+@media(max-width:900px){@supports(height:100dvh){.sv-horizontal{--full:100dvh}}}
+@media(min-width:901px){.svsheetbar,.svnone{display:none}}
+@media(max-width:900px) and (prefers-reduced-motion:no-preference){
+.sv-horizontal:not([data-dragging]) :is(.svsheetbar,.fab,.svstrip.current .svtext){transition:transform .25s ease,height .25s ease,visibility .25s}
+.sv-horizontal .svstrip.current .svart img{transition:max-height .25s ease}
+}
+@media(pointer:coarse){.svtimeline button{min-height:40px}}
+/* Voiceover: a play button by each speaker, Play strip in each strip's heading, the line being read lit up */
+.say{display:inline-grid;place-items:center;width:28px;height:28px;margin-left:2px;vertical-align:middle;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--acc);cursor:pointer;padding:0}
+.say:hover{border-color:var(--acc)}
+.playstrip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:1.5px solid var(--acc);border-radius:999px;background:var(--bg);color:var(--acc);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.playstrip:hover,.playstrip[aria-pressed=true]{background:var(--acc);color:#fff}
+.line.speaking{background:var(--soft);box-shadow:-8px 0 0 var(--soft),8px 0 0 var(--soft),-11px 0 0 var(--acc)}
+.line.speaking .who{color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.line{transition:background .2s,box-shadow .2s}}
+.speed select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:4px 8px;margin-left:4px}
+@media(pointer:coarse){.say{width:36px;height:36px}}
+/* Panels on the art: a button over each one, outlined in pink (with a white edge, to show on dark art)
+   while it or its lines are pointed at, tapped or read aloud */
+.hot{position:absolute;padding:0;border:0;border-radius:4px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;scroll-margin:calc(var(--svbar,0px) + 16px) 8px 16px}
+.sv .hot{scroll-margin-top:calc(var(--svbar) + 64px)}
+.hot.reading{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--acc) 55%,transparent)}
+.hot.pointed,.hot.picked,.hot.spoken{box-shadow:inset 0 0 0 3px var(--acc),0 0 0 2px #fff}
+.hot:focus-visible{outline:3px solid var(--acc);outline-offset:0}
+.hot[data-silent]{cursor:default}
+.hot[data-silent].picked::after{content:"No words";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font:500 13px/1.3 "Noto Sans JP",system-ui,sans-serif;color:var(--bg);background:var(--ink);padding:3px 8px;border-radius:6px}
+.pnl{border-radius:8px;scroll-margin:calc(var(--svbar,0px) + 64px) 0 20px}
+.pnl.pointed .toart,.pnl.picked .toart,.pnl.spoken .toart{color:var(--acc)}
+.pnl.picked{background:var(--soft);box-shadow:0 0 0 8px var(--soft)}
+.sv-horizontal .pnl.picked{box-shadow:none}
+.sv-horizontal .pnl.picked b{background:var(--soft)}
+.toart{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.toart:hover{color:var(--acc)}
+@media(prefers-reduced-motion:no-preference){.pnl,.hot{transition:background .25s,box-shadow .15s}}
+@media(pointer:coarse){.toart{min-height:36px;padding-right:16px}}
