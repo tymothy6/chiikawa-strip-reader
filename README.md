@@ -1,6 +1,6 @@
 # Chiikawa reader (automatic version)
 
-A self-hosted, sign-in-only web page that checks @ngnchiikawa once a day, reads the dialogue in each new strip with Claude, and shows the English translation beside the strip's full image. Only the translated text and each image's address are stored; the artwork itself stays on X.
+A self-hosted, sign-in-only web page that checks @ngnchiikawa once a day, reads the dialogue in each new strip with Claude, and shows the English translation beside the strip's full image. Only the translated text, the panel positions and each image's address are stored; the artwork itself stays on X.
 
 This is an unofficial fan project, not connected to Nagano or the Chiikawa rights holders. The comics belong to them: no artwork or translations are in this repo, and the reader is meant for your own use behind a sign-in. Keep yours private.
 
@@ -27,9 +27,10 @@ The strips and lines in these pictures are placeholders drawn for this README, n
 ## How it works
 1. A Vercel Schedule calls `/api/collect` once a day (15:00 UTC; change it in `vercel.json`).
 2. The job asks the X API for posts newer than the last one it saw (`since_id`), skipping replies and reposts.
-3. For each post with pictures, Claude (claude-opus-5-5, low effort) reads the images by their X URL and returns each line in Japanese and English, with hiragana readings for the kanji.
-4. The text goes into one private Vercel Blob file (`chiikawa/state.json`). No image is downloaded or saved.
-5. The same run tidies older strips: it fills in image addresses for strips saved before images were kept (one Post read each, once), and adds hiragana readings to lines that lack them (up to 10 strips a run, text only).
+3. For each post with pictures, the server loads them into memory and looks for the panels from the black borders in the art. It numbers them in reading order, right to left. If a border is doubtful, Claude settles it from a close-up.
+4. Claude (claude-opus-5-5, low effort) gets the pictures with the numbered outlines drawn on, and returns each line in Japanese and English, with hiragana readings for the kanji and the panel it belongs to. It also checks the outlines. If they don't match the art, the strip is saved without them. If no outlines could be made, Claude reads the original pictures from X instead. See [Panel boxes](#panel-boxes).
+5. The text, the panel positions and each picture's address on X go into one private Vercel Blob file (`chiikawa/state.json`). The pictures themselves are never saved.
+6. The same run tidies older strips: it fills in image addresses for strips saved before images were kept (one Post read each, once), and adds hiragana readings to lines that lack them (up to 10 strips a run, text only).
 
 ## The reader page
 - **Strips:** each strip's image at full height, loaded straight from X's image server (`pbs.twimg.com`, large size), with the translation beside it. Pointing at a panel outlines it and marks its lines, and tapping it brings them into view; pointing at a line outlines its panel, tapping a "Panel 3" heading shows it on the art, and the panel being read aloud is outlined. Where a strip's panels aren't known, the image opens the post's photo viewer on X instead. A post X no longer returns falls back to X's own embed.
