@@ -6,6 +6,24 @@ This is an unofficial fan project, not connected to Nagano or the Chiikawa right
 
 To run your own, see [Host your own](#host-your-own). You pay for your own X and Claude use; see the [cost estimate](#cost-estimate-prices-read-2026-12-13).
 
+## Screenshots
+The strips and lines in these pictures are placeholders drawn for this README, not Chiikawa comics.
+
+**The reader:** each strip beside its translation. Pointing at a panel marks its lines.
+
+![The reader on a desktop: a four-panel strip with one panel outlined, its English and Japanese lines beside it, and a list of dates on the left](docs/screenshots/reader.png)
+
+**One long scroll, side by side:** a whole month or year, with a timeline of days. Shown in the dark theme.
+
+![The side-by-side view in the dark theme: one strip filling the height of the screen, its translation next to it, and the next strip beginning at the right](docs/screenshots/side-by-side.png)
+
+**On a phone:** the reader, and side by side with its text in a drawer.
+
+<p>
+  <img src="docs/screenshots/phone-reader.png" width="300" alt="The reader on a phone: a strip with its translation below">
+  <img src="docs/screenshots/phone-side-by-side.png" width="300" alt="Side by side on a phone: one strip above a drawer holding its translation">
+</p>
+
 ## How it works
 1. A Vercel Schedule calls `/api/collect` once a day (15:00 UTC; change it in `vercel.json`).
 2. The job asks the X API for posts newer than the last one it saw (`since_id`), skipping replies and reposts.
